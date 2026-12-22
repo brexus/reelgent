@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reelgent: agentic reel editing</title>
+<meta name="description" content="Drop in your footage, write one sentence, and an AI agent edits a 9:16 reel: cuts, graphics, music and captions. Instagram Reels, TikTok, YouTube Shorts.">
+<meta name="theme-color" content="#04050A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://brexus.github.io/reelgent/en/">
+<link rel="alternate" hreflang="pl" href="https://brexus.github.io/reelgent/">
+<link rel="alternate" hreflang="en" href="https://brexus.github.io/reelgent/en/">
+<link rel="alternate" hreflang="x-default" href="https://brexus.github.io/reelgent/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Reelgent: agentic reel editing">
+<meta property="og:description" content="Drop in your footage. The agent edits.">
+<meta property="og:url" content="https://brexus.github.io/reelgent/en/">
+<meta property="og:image" content="https://brexus.github.io/reelgent/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/reelgent/favicon.ico" sizes="32x32">
+<link rel="icon" href="/reelgent/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/reelgent/site.webmanifest">
+<link rel="apple-touch-icon" href="/reelgent/apple-touch-icon.png">
+<link rel="preload" href="/reelgent/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/reelgent/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/reelgent/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/reelgent/css/style.css">
+<script src="/reelgent/js/space.js" defer></script>
+<script src="/reelgent/js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#main" aria-label="Reelgent, top of page"><img src="/reelgent/img/logo.svg" width="136" height="36" alt=""></a>
+  <nav aria-label="Main">
+    <a href="#style">Styles</a>
+    <a href="#zmontuj">Editing</a>
+    <a href="#mozliwosci">Features</a>
+    <a href="#start">Setup</a>
+    <a href="#pytania">Questions</a>
+  </nav>
+  <a class="lang" href="/reelgent/" hreflang="pl" lang="pl" aria-label="Wersja polska">PL</a>
+  <a class="btn small" href="https://www.naffy.io/pl">Get access</a>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="stage">
+    <div class="copy">
+      <h1 id="h1">Drop in your footage.<br><em>The agent edits.</em></h1>
+      <p><strong translate="no">Reelgent</strong> is agentic reel editing. You write one sentence and your AI agent hands back a finished video for Instagram, TikTok and YouTube Shorts.</p>
+      <div class="cta">
+        <a class="btn" href="https://www.naffy.io/pl">Get access</a>
+        <a class="link" href="#zmontuj">How it works</a>
+      </div>
+      <p class="must">Runs in Claude Code or Codex. Requires your own subscription.</p>
+    </div>
+    <div class="reels" aria-hidden="true">
+      <div class="reel side l"><video data-loop muted loop playsinline preload="none" poster="/reelgent/media/hero-jupiter.webp" width="432" height="768" src="/reelgent/media/hero-jupiter.mp4" tabindex="-1"></video></div>
+      <div class="reel mid"><video data-loop muted loop playsinline preload="none" poster="/reelgent/media/hero-main.webp" width="540" height="960" src="/reelgent/media/hero-main.mp4" tabindex="-1"></video></div>
+      <div class="reel side r"><video data-loop muted loop playsinline preload="none" poster="/reelgent/media/hero-many.webp" width="432" height="768" src="/reelgent/media/hero-many.mp4" tabindex="-1"></video></div>
+    </div>
+    <canvas class="earth" data-line=".79" aria-hidden="true"></canvas>
+    <p class="after">Every one of these reels was <em>edited by the agent.</em></p>
+  </div>
+</section>
+
+<section class="styles wrap" id="style" aria-labelledby="h-styles">
+  <div class="intro">
+    <h2 id="h-styles">Ready-made styles. <em>Pick your favorite.</em></h2>
+    <p>Each one is a full set: colors, fonts, animations, captions and a way of cutting. Have your own brand? Write “make me a style with my logo” and the agent sets up a new one.</p>
+  </div>
+  <ul class="tiles" data-tiles>
+    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-space-en.webp" src="/reelgent/media/reel-space-en.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Deep Space</h3><p>Science, nature, promos</p></li>
+    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-blur-en.webp" src="/reelgent/media/reel-blur-en.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Liquid Blur</h3><p>Tech, apps, products</p></li>
+    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-minimal-en.webp" src="/reelgent/media/reel-minimal-en.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Minimal</h3><p>Architecture, design, brands</p></li>
+    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-cursor-en.webp" src="/reelgent/media/reel-cursor-en.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Cursor</h3><p>Fashion, creative, how-tos</p></li>
+    <li class="more"><div><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><h3>And more</h3><p>More styles, or your own</p></li>
+  </ul>
+</section>
+
+<section class="talk wrap" id="zmontuj" aria-labelledby="h-talk">
+  <div class="intro">
+    <h2 id="h-talk">You write “edit this in Deep Space”. <em>The agent does the rest.</em></h2>
+    <p>Drop in your footage and say what you want. Even one sentence is enough. You describe changes in plain words too, with no editing software.</p>
+  </div>
+  <div class="demo" data-demo role="img" aria-label="Animation: three space clips and the sentence “edit this in Deep Space” go into the chat, and a moment later the edited reel is ready.">
+    <div class="chat">
+      <div class="me files"><img class="on" data-set="0" src="/reelgent/media/clip-moon.webp" width="180" height="252" alt=""><img class="on" data-set="0" src="/reelgent/media/clip-milky.webp" width="180" height="252" alt=""><img class="on" data-set="0" src="/reelgent/media/clip-star-trails.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-waves.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-peak.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-stairs.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-robot.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-layers.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-lens.webp" width="180" height="252" alt=""></div>
+      <p class="me in" data-from="1" data-say>edit this in Deep Space</p>
+      <p class="ai in" data-from="2">Cutting, adding graphics, music and captions<span class="wait"><i></i><i></i><i></i></span></p>
+      <p class="ai in" data-from="3">Done. Here is your reel.</p>
+      <div class="send"><span data-type></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+    </div>
+    <div class="result">
+      <video class="on" muted loop playsinline preload="none" data-prompt="edit this in Deep Space" poster="/reelgent/media/reel-space-en.webp" src="/reelgent/media/reel-space-en.mp4" width="432" height="768" tabindex="-1"></video>
+      <video muted loop playsinline preload="none" data-prompt="edit this in Minimal" poster="/reelgent/media/reel-minimal-en.webp" src="/reelgent/media/reel-minimal-en.mp4" width="432" height="768" tabindex="-1"></video>
+      <video muted loop playsinline preload="none" data-prompt="edit this in Liquid Blur" poster="/reelgent/media/reel-blur-en.webp" src="/reelgent/media/reel-blur-en.mp4" width="432" height="768" tabindex="-1"></video>
+    </div>
+    <p class="note">The animation is sped up. A real edit takes longer.</p>
+  </div>
+</section>
+
+<section class="work" id="mozliwosci" aria-labelledby="h-work" data-work>
+  <div class="pin wrap">
+    <h2 id="h-work">Go grab a coffee. <em>The agent is editing.</em></h2>
+    <div class="rail" aria-hidden="true">
+      <div class="lane caps"><b>you</b><b>film</b><b>and</b><b>agent</b><b>edits</b><b>the</b><b>reel</b></div>
+      <div class="lane gfx"><b>Title</b><b>Chart</b><b>Logo</b></div>
+      <div class="lane video"><i></i><s>um</s><i></i><s>silence</s><u></u><i></i><s>um</s><i></i></div>
+      <div class="lane audio"></div>
+      <div class="head"></div>
+    </div>
+    <ul class="status">
+      <li>Cuts pauses and mistakes</li>
+      <li>Adds titles and graphics</li>
+      <li>Drops in missing shots</li>
+      <li>Lowers the music under the voice</li>
+      <li>Adds captions to the words</li>
+    </ul>
+  </div>
+</section>
+
+<section class="start wrap" id="start" aria-labelledby="h-start">
+  <div class="start-head">
+    <h2 id="h-start">Ready to edit <em>in just 4 steps.</em></h2>
+    <div class="req">
+      <h3>You need a coding agent</h3>
+      <p>Reelgent is not a standalone app. It runs inside an AI agent that works with files on your computer, and it <strong>requires your own paid subscription</strong>.</p>
+      <ul>
+        <li><b>Claude Code</b> (recommended): Claude Pro, Max or Ultra</li>
+        <li><b>Codex</b> (recommended): ChatGPT Plus or Pro</li>
+        <li><b>Another coding agent:</b> Reelgent is prepared for others, but works best with these two</li>
+      </ul>
+      <p>You buy the subscription separately, from the agent’s provider. It is not part of Reelgent.</p>
+      <h3>And a computer</h3>
+      <p>Reelgent does not run on a phone. You need a Windows 10 or 11 computer with about 20 GB of free space. All the editing happens on it, so the faster the computer, the sooner your video is ready.</p>
+    </div>
+  </div>
+  <ol>
+    <li><h3>Get Reelgent</h3><p>The order page has all the details. Then you receive one ZIP file with the system and the ready-made styles.</p><a class="btn" href="https://www.naffy.io/pl">Get access</a></li>
+    <li><h3>Unpack the ZIP file</h3><p>Right-click it, choose “Extract All” and pick a place for the folder.</p></li>
+    <li><h3>Open that folder in your agent</h3><p>In the Claude app: the Code tab, then choose the folder. In Codex, open the same folder as a project.</p></li>
+    <li><h3>Tell the agent “install the system”</h3><p>The agent checks what your computer is missing and installs all of it. When it asks for permission, confirm. Then drop in your footage and say what to edit.</p></li>
+  </ol>
+</section>
+
+<section class="faq wrap" id="pytania" aria-labelledby="h-faq">
+  <h2 id="h-faq">Before you ask</h2>
+  <div class="qa">
+    <details open><summary>Do I need a subscription?</summary><p>Yes. Reelgent works through an AI agent, so it will not run without one. We recommend Claude Code or Codex, and one of them is enough. The system is prepared for other coding agents too, but works best with these two.</p></details>
+    <details><summary>How many videos can I make on my subscription?</summary><p>It depends on your plan and on how complex the videos are. As an example, the author uses Claude Code on the Pro plan and makes anywhere from a few to over a dozen videos a week. The agent’s provider sets the limits and can change them, so this is an example, not a promise.</p></details>
+    <details><summary>How do I get Reelgent?</summary><p>Click “Get access”. You will go to the Naffy store, which has the offer details and the order form. That is where you receive the ZIP file.</p></details>
+    <details><summary>What is agentic editing?</summary><p>An AI agent is a program that carries out the steps of a task on its own. Reelgent gives it editing rules, tools and ready-made styles. You say what the video should be, and the agent takes it from raw footage to a finished file.</p></details>
+    <details><summary>Do I need to know how to edit?</summary><p>No. You watch a preview and write what to change: “music quieter”, “cut the sentence about the price”. There are no commands, just a normal conversation.</p></details>
+    <details><summary>Does my footage go online?</summary><p>The video is made on your computer and stays there. The AI agent sees what it processes, under its provider’s terms.</p></details>
+    <details><summary>Can I make videos for clients?</summary><p>Yes, including paid work. You may not resell the system itself or the author’s styles. You are responsible for the rights to music and footage in your video, so the agent notes the license of every file it finds.</p></details>
+    <details><summary>What computer do I need?</summary><p>One with Windows 10 or 11 and Claude Code or Codex installed. Editing runs locally: it takes less time on a powerful computer and more on a weaker one. It works with any graphics card or none, and fastest with an NVIDIA card. Reelgent does not run on a Mac yet.</p></details>
+    <details><summary>How much disk space do I need?</summary><p>About 20 GB of free space is enough, ideally on an SSD. The programs take a few gigabytes; the rest goes to your footage and working files. When a video is done, the agent shows you what can be deleted.</p></details>
+    <details><summary>Can I do this on my phone?</summary><p>No. You film on your phone, and the agent edits on your computer. Reelgent will not work without a computer running Claude Code or Codex.</p></details>
+    <details><summary>Who is responsible for what the agent does?</summary><p>The AI agent runs on your computer and at your request, and like any AI it can make mistakes. So keep a copy of your footage, read the permission requests and watch the video before you publish it. The author of Reelgent does not control the agent’s work and, to the extent the law allows, is not liable for its results or for the content of your videos.</p></details>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="h-end">
+  <canvas class="earth" data-line=".74" aria-hidden="true"></canvas>
+  <div class="end-copy">
+    <img src="/reelgent/img/logo.svg" width="302" height="80" alt="Reelgent" loading="lazy">
+    <h2 id="h-end">You film. <em>The agent edits.</em></h2>
+    <a class="btn" href="https://www.naffy.io/pl">Get access</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Reelgent. Agentic reel editing.</p>
+  <p>This site uses no cookies and does not track visits. Footage in the examples: Pexels, Mixkit and NASA (Saturn). Horizon and stars: generated.</p>
+  <button type="button" class="motion" id="motion" aria-pressed="false" data-on="Turn motion on">Stop motion</button>
+</footer>
+</body>
+</html>

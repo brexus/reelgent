@@ -1,0 +1,13 @@
+{
+  "name": "Reelgent",
+  "short_name": "Reelgent",
+  "lang": "pl",
+  "start_url": "/reelgent/",
+  "display": "browser",
+  "theme_color": "#04050A",
+  "background_color": "#04050A",
+  "icons": [
+    {"src": "/reelgent/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/reelgent/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brexus.github.io/reelgent/sitemap.xml
