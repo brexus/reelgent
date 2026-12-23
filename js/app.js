@@ -47,6 +47,29 @@
   }
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(scroll); } }, { passive: true });
 
+  // ── trzy rolki na wąskim ekranie: przesuwane palcem albo myszą, dotknięta boczna wjeżdża na środek
+  const stage = $(".stage"), reels = $(".reels"), dots = $$(".dots i"); let x = 0, goal = 0, drag = null, glide = 0;
+  const place = v => { x = v; reels.style.setProperty("--x", x.toFixed(4)); const at = clamp(Math.round(x), -1, 1) + 1; dots.forEach((d, i) => d.classList.toggle("on", i === at)); };
+  const step = () => { const d = goal - x; if (calm || Math.abs(d) < .002) { glide = 0; place(goal); } else { place(x + d * .16); glide = requestAnimationFrame(step); } };
+  const slide = to => { goal = clamp(to, -1, 1); cancelAnimationFrame(glide); glide = requestAnimationFrame(step); };
+  const fit = () => { const on = innerWidth < $(".mid", reels).offsetWidth * 2.9; if (on !== stage.classList.contains("swipe")) { stage.classList.toggle("swipe", on); if (!on) { cancelAnimationFrame(glide); goal = 0; place(0); } } };
+  stage.addEventListener("pointerdown", e => {
+    if (e.button || !e.isPrimary || !stage.classList.contains("swipe") || !(calm || hero.classList.contains("gone")) || e.target.closest("a")) return;
+    cancelAnimationFrame(glide); drag = { id: e.pointerId, x0: e.clientX, from: x, last: e.clientX, t: e.timeStamp, v: 0, w: $(".mid", reels).offsetWidth, far: false };
+  });
+  addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x0; if (Math.abs(dx) > 6) drag.far = true;
+    drag.v = .6 * drag.v + .4 * (e.clientX - drag.last) / Math.max(1, e.timeStamp - drag.t); drag.last = e.clientX; drag.t = e.timeStamp;
+    const to = drag.from - dx / drag.w, end = clamp(to, -1, 1); place(end + (to - end) * .25);        // za ostatnią rolką lekki opór
+  }, { passive: true });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return; const d = drag, base = Math.round(d.from), dx = e.clientX - d.x0; drag = null;
+    if (e.type === "pointercancel") return slide(Math.round(x));
+    if (!d.far) { const off = (e.clientX - innerWidth / 2) / d.w; return slide(base + (off > .5 ? 1 : off < -.5 ? -1 : 0)); }
+    slide(Math.abs(dx) > d.w * .22 || Math.abs(d.v) > .35 ? base - Math.sign(Math.abs(d.v) > .35 ? d.v : dx) : base);
+  };
+  addEventListener("pointerup", drop); addEventListener("pointercancel", drop); addEventListener("resize", fit, { passive: true }); fit();
+
   // ── oś czasu: co głowica minie, to jest zmontowane (działa też w drugą stronę)
   const rail = $(".rail"), wave = $(".audio", rail), BARS = 84, bars = Array.from({ length: BARS }, (_, i) => { const b = document.createElement("i"); b.style.setProperty("--h", (.3 + .7 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .41))).toFixed(2)); if (i > BARS * .87) b.className = "loud"; wave.append(b); return [b, i / BARS]; });
   const marks = [...bars, ...$$(".caps b", rail).map((b, i) => [b, .04 + i * .138]), ...$$(".gfx b", rail).map((b, i) => [b, [.07, .36, .83][i]]), ...$$(".video s", rail).map((b, i) => [b, [.25, .5, .8][i]]), [$(".video u", rail), .55], ...$$(".video i", rail).map((b, i) => [b, [.02, .27, .6, .82][i]])];
