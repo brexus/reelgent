@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reelgent: agentowy montaż rolek</title>
-<meta name="description" content="Wrzucasz nagrania i&nbsp;piszesz jedno zdanie, a&nbsp;agent AI montuje rolkę 9:16: cięcie, grafiki, muzyka i&nbsp;napisy. Instagram Reels, TikTok, YouTube Shorts.">
+<meta name="description" content="Wrzucasz nagrania i&nbsp;piszesz jedno zdanie, a&nbsp;agent AI montuje rolkę 9:16: sam wymyśla wygląd albo trzyma się wybranego stylu. Instagram Reels, TikTok, YouTube Shorts.">
 <meta name="theme-color" content="#04050A">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://brexus.github.io/reelgent/">
@@ -38,7 +38,7 @@
 <header class="nav">
   <a class="logo" href="#main" aria-label="Reelgent, początek strony"><img src="/reelgent/img/logo.svg" width="136" height="36" alt=""></a>
   <nav aria-label="Główna">
-    <a href="#style">Style</a>
+    <a href="#tryby">Dwa tryby</a>
     <a href="#zmontuj">Montaż</a>
     <a href="#mozliwosci">Możliwości</a>
     <a href="#start">Instalacja</a>
@@ -71,35 +71,59 @@
   </div>
 </section>
 
-<section class="styles wrap" id="style" aria-labelledby="h-styles">
-  <div class="intro">
-    <h2 id="h-styles">Gotowe style. <em>Wybierz ulubiony.</em></h2>
-    <p>Każdy to komplet: kolory, czcionki, animacje, napisy i&nbsp;sposób montażu. Masz własną markę? Napisz „zrób mi styl z&nbsp;moim logo”, a&nbsp;agent założy nowy.</p>
+<section class="modes wrap" id="tryby" aria-labelledby="h-modes">
+  <div class="modes-head">
+    <span class="bot" aria-hidden="true"><img src="/reelgent/img/agent.webp" width="510" height="645" alt=""><svg viewBox="200 80 680 860"><g class="eyes"><rect x="390" y="406" width="68" height="128" rx="34"/><rect x="532" y="418" width="68" height="128" rx="34"/></g><path class="smile" d="M378 496q46-66 92 0M520 508q46-66 92 0"/></svg></span>
+    <h2 id="h-modes">Jeden agent. <em>Dwa tryby pracy.</em></h2>
   </div>
-  <ul class="tiles" data-tiles>
-    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-space-pl.webp" src="/reelgent/media/reel-space-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Deep Space</h3><p>Nauka, przyroda, promocje</p></li>
-    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-blur-pl.webp" src="/reelgent/media/reel-blur-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Liquid Blur</h3><p>Technologia, aplikacje, produkty</p></li>
-    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-minimal-pl.webp" src="/reelgent/media/reel-minimal-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Minimal</h3><p>Architektura, design, marka</p></li>
-    <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-cursor-pl.webp" src="/reelgent/media/reel-cursor-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Kursor</h3><p>Moda, kreacja, poradniki</p></li>
-    <li class="more"><div><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><h3>I&nbsp;więcej</h3><p>Kolejne style albo Twój własny</p></li>
-  </ul>
+  <div class="mode">
+    <div class="mode-copy">
+      <h3>Tryb kreatywny <small>domyślny</small></h3>
+      <p>Agent ogląda nagrania i&nbsp;sam wymyśla film: typografię, animacje, sceny 3D i&nbsp;przejścia. Każda rolka dostaje własny pomysł, a&nbsp;nie szablon.</p>
+      <p class="say">„zmontuj rolkę o&nbsp;mojej piekarni”</p>
+    </div>
+    <ul class="tiles six" data-tiles aria-label="Rolki wymyślone przez agenta">
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/made-night-pl.webp" src="/reelgent/media/made-night-pl.mp4" width="360" height="640" tabindex="-1" aria-hidden="true"></video></div></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/made-lamp-pl.webp" src="/reelgent/media/made-lamp-pl.mp4" width="360" height="640" tabindex="-1" aria-hidden="true"></video></div></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/made-bread-pl.webp" src="/reelgent/media/made-bread-pl.mp4" width="360" height="640" tabindex="-1" aria-hidden="true"></video></div></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/made-coffee-pl.webp" src="/reelgent/media/made-coffee-pl.mp4" width="360" height="640" tabindex="-1" aria-hidden="true"></video></div></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/made-flower-pl.webp" src="/reelgent/media/made-flower-pl.mp4" width="360" height="640" tabindex="-1" aria-hidden="true"></video></div></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/made-tea-pl.webp" src="/reelgent/media/made-tea-pl.mp4" width="360" height="640" tabindex="-1" aria-hidden="true"></video></div></li>
+    </ul>
+  </div>
+  <div class="mode">
+    <div class="mode-copy">
+      <h3>Predefiniowane style</h3>
+      <p>Wybierasz styl, a&nbsp;agent trzyma się go w&nbsp;całym filmie: kolory, czcionki, ruch i&nbsp;napisy. Swój dodasz równie prosto: napisz „zrób mi styl z&nbsp;moim logo”.</p>
+      <p class="say">„zmontuj w&nbsp;stylu Deep Space”</p>
+    </div>
+    <ul class="tiles" data-tiles>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-space-pl.webp" src="/reelgent/media/reel-space-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Deep Space</h3></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-blur-pl.webp" src="/reelgent/media/reel-blur-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Liquid Blur</h3></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-minimal-pl.webp" src="/reelgent/media/reel-minimal-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Minimal</h3></li>
+      <li><div><video muted playsinline preload="none" poster="/reelgent/media/reel-cursor-pl.webp" src="/reelgent/media/reel-cursor-pl.mp4" width="432" height="768" tabindex="-1" aria-hidden="true"></video></div><h3>Kursor</h3></li>
+      <li class="more"><div><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><h3>Twój własny</h3></li>
+    </ul>
+  </div>
 </section>
 
 <section class="talk wrap" id="zmontuj" aria-labelledby="h-talk">
   <div class="intro">
-    <h2 id="h-talk">Piszesz „zmontuj w&nbsp;stylu Deep Space”. <em>Resztę robi agent.</em></h2>
-    <p>Wrzucasz nagrania i&nbsp;piszesz, o&nbsp;co chodzi. Wystarczy nawet jedno zdanie. Poprawki też opisujesz zwykłymi słowami, bez programu do montażu.</p>
+    <h2 id="h-talk">Piszesz jedno zdanie. <em>Resztę robi agent.</em></h2>
+    <p>Wrzucasz nagrania i&nbsp;mówisz, o&nbsp;czym ma być film. Podasz nazwę stylu, to agent go użyje. Nie podasz, wymyśli wygląd sam. Poprawki też opisujesz zwykłymi słowami, bez programu do montażu.</p>
   </div>
-  <div class="demo" data-demo role="img" aria-label="Animacja: do rozmowy trafiają trzy nagrania z&nbsp;kosmosu i&nbsp;zdanie „zmontuj w&nbsp;stylu Deep Space”, a&nbsp;po chwili gotowa jest zmontowana rolka.">
+  <div class="demo" data-demo role="img" aria-label="Animacja: do rozmowy trafiają trzy nagrania z&nbsp;piekarni i&nbsp;zdanie „zmontuj rolkę o&nbsp;mojej piekarni”, a&nbsp;po chwili gotowa jest zmontowana rolka.">
     <div class="chat">
-      <div class="me files"><img class="on" data-set="0" src="/reelgent/media/clip-moon.webp" width="180" height="252" alt=""><img class="on" data-set="0" src="/reelgent/media/clip-milky.webp" width="180" height="252" alt=""><img class="on" data-set="0" src="/reelgent/media/clip-star-trails.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-waves.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-peak.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-stairs.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-robot.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-layers.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-lens.webp" width="180" height="252" alt=""></div>
-      <p class="me in" data-from="1" data-say>zmontuj w&nbsp;stylu Deep Space</p>
+      <p class="who"><span class="bot" aria-hidden="true"><img src="/reelgent/img/agent.webp" width="510" height="645" alt=""><svg viewBox="200 80 680 860"><g class="eyes"><rect x="390" y="406" width="68" height="128" rx="34"/><rect x="532" y="418" width="68" height="128" rx="34"/></g><path class="smile" d="M378 496q46-66 92 0M520 508q46-66 92 0"/></svg></span>Reelgent</p>
+      <div class="me files"><img class="on" data-set="0" src="/reelgent/media/clip-flour.webp" width="180" height="252" alt=""><img class="on" data-set="0" src="/reelgent/media/clip-dough.webp" width="180" height="252" alt=""><img class="on" data-set="0" src="/reelgent/media/clip-loaf.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-moon.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-milky.webp" width="180" height="252" alt=""><img data-set="1" src="/reelgent/media/clip-star-trails.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-waves.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-peak.webp" width="180" height="252" alt=""><img data-set="2" src="/reelgent/media/clip-stairs.webp" width="180" height="252" alt=""><img data-set="3" src="/reelgent/media/clip-robot.webp" width="180" height="252" alt=""><img data-set="3" src="/reelgent/media/clip-layers.webp" width="180" height="252" alt=""><img data-set="3" src="/reelgent/media/clip-lens.webp" width="180" height="252" alt=""></div>
+      <p class="me in" data-from="1" data-say>zmontuj rolkę o&nbsp;mojej piekarni</p>
       <p class="ai in" data-from="2">Tnę, dodaję grafiki, muzykę i&nbsp;napisy<span class="wait"><i></i><i></i><i></i></span></p>
       <p class="ai in" data-from="3">Gotowe. Oto Twoja rolka.</p>
       <div class="send"><span data-type></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
     </div>
     <div class="result">
-      <video class="on" muted loop playsinline preload="none" data-prompt="zmontuj w&nbsp;stylu Deep Space" poster="/reelgent/media/reel-space-pl.webp" src="/reelgent/media/reel-space-pl.mp4" width="432" height="768" tabindex="-1"></video>
+      <video class="on" muted loop playsinline preload="none" data-prompt="zmontuj rolkę o&nbsp;mojej piekarni" poster="/reelgent/media/made-bread-pl.webp" src="/reelgent/media/made-bread-pl.mp4" width="360" height="640" tabindex="-1"></video>
+      <video muted loop playsinline preload="none" data-prompt="zmontuj w&nbsp;stylu Deep Space" poster="/reelgent/media/reel-space-pl.webp" src="/reelgent/media/reel-space-pl.mp4" width="432" height="768" tabindex="-1"></video>
       <video muted loop playsinline preload="none" data-prompt="zmontuj w&nbsp;stylu Minimal" poster="/reelgent/media/reel-minimal-pl.webp" src="/reelgent/media/reel-minimal-pl.mp4" width="432" height="768" tabindex="-1"></video>
       <video muted loop playsinline preload="none" data-prompt="zmontuj w&nbsp;stylu Liquid Blur" poster="/reelgent/media/reel-blur-pl.webp" src="/reelgent/media/reel-blur-pl.mp4" width="432" height="768" tabindex="-1"></video>
     </div>
@@ -157,7 +181,8 @@
     <details open><summary>Czy muszę mieć subskrypcję?</summary><p>Tak. Reelgent pracuje rękami agenta AI, dlatego bez niego nie zadziała. Zalecamy Claude Code albo Codex, wystarczy jeden z&nbsp;nich. System jest przygotowany także pod inne agenty kodujące, ale z&nbsp;tymi dwoma działa najlepiej.</p></details>
     <details><summary>Ile filmów zrobię w&nbsp;ramach subskrypcji?</summary><p>To zależy od planu i&nbsp;od tego, jak trudne są filmy. Dla przykładu: autor pracuje w&nbsp;Claude Code w&nbsp;planie Pro i&nbsp;robi w&nbsp;nim od kilku do kilkunastu filmów tygodniowo. Limity ustala dostawca agenta i&nbsp;może je zmienić, więc to przykład, a&nbsp;nie obietnica.</p></details>
     <details><summary>Jak zdobyć Reelgent?</summary><p>Kliknij „Uzyskaj dostęp”. Przejdziesz do sklepu Naffy, gdzie są szczegóły oferty i&nbsp;zamówienie. Stamtąd dostajesz plik ZIP.</p></details>
-    <details><summary>Czym jest agentowy montaż?</summary><p>Agent AI to program, który sam wykonuje kolejne kroki zadania. Reelgent daje mu zasady montażu, narzędzia i&nbsp;gotowe style. Ty mówisz, jaki ma być film, a&nbsp;agent robi go od surowego nagrania do gotowego pliku.</p></details>
+    <details><summary>Czym jest agentowy montaż?</summary><p>Agent AI to program, który sam wykonuje kolejne kroki zadania. Reelgent daje mu zasady montażu, narzędzia i&nbsp;dwa tryby pracy: kreatywny i&nbsp;predefiniowane style. Ty mówisz, jaki ma być film, a&nbsp;agent robi go od surowego nagrania do gotowego pliku.</p></details>
+    <details><summary>Czym różnią się dwa tryby?</summary><p>Tryb kreatywny działa domyślnie: agent wymyśla wygląd od zera, pod temat i&nbsp;nagrania. Predefiniowany styl włączasz jego nazwą, na przykład „zmontuj w&nbsp;stylu Minimal”, i&nbsp;wtedy film trzyma się tego stylu. Żeby wrócić, piszesz „tryb kreatywny”.</p></details>
     <details><summary>Czy muszę umieć montować?</summary><p>Nie. Oglądasz podgląd i&nbsp;piszesz, co zmienić: „muzyka ciszej”, „wytnij zdanie o&nbsp;cenie”. Komend nie ma, jest zwykła rozmowa.</p></details>
     <details><summary>Czy moje nagrania trafiają do internetu?</summary><p>Film powstaje na Twoim komputerze i&nbsp;tam zostaje. Agent AI widzi to, co przetwarza, na zasadach swojego dostawcy.</p></details>
     <details><summary>Czy mogę robić filmy dla klientów?</summary><p>Tak, także zarobkowo. Nie wolno odsprzedawać samego systemu ani stylów autora. Za prawa do muzyki i&nbsp;nagrań w&nbsp;filmie odpowiadasz Ty, dlatego agent zapisuje licencję przy każdym pliku, który znajdzie.</p></details>

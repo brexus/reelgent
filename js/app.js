@@ -8,8 +8,8 @@
   // ── ruch: wspólny wyłącznik (przycisk w stopce, ustawienie systemu)
   const motion = $("#motion"), STOP = motion.textContent; let calm = store.get("ruch") === "nie" || (reduced.matches && store.get("ruch") !== "tak");
   const cosmos = window.Space, sky = cosmos && cosmos.stars($("#stars")), earths = cosmos ? $$(".earth").map(cosmos.earth).filter(Boolean) : [];   // bez WebGL strona działa dalej, tylko bez gwiazd
-  const seen = new Set(), loops = $$("[data-loop]"), grid = $("[data-tiles]"), tiles = $$("li:not(.more)", grid), demo = $("[data-demo]"), results = $$(".result video", demo);
-  let raf = 0, risen = false, live = 0, hovered = -1;                  // risen: rolki wyszły zza horyzontu, dopiero wtedy pobieram filmy
+  const seen = new Set(), loops = $$("[data-loop]"), decks = $$("[data-tiles]").map(el => ({ el, tiles: $$("li:not(.more)", el), live: 0, hovered: -1 })), demo = $("[data-demo]"), results = $$(".result video", demo);
+  let raf = 0, risen = false;                  // risen: rolki wyszły zza horyzontu, dopiero wtedy pobieram filmy
   const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
   function frame(ms) {
     raf = 0; const t = ms / 1000;
@@ -20,8 +20,7 @@
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   function videos() {
     for (const v of loops) if (!calm && seen.has(v) && risen) play(v); else v.pause();
-    const on = hovered >= 0 ? hovered : live;
-    tiles.forEach((li, i) => { const v = $("video", li); li.classList.toggle("on", !calm && hovered < 0 && seen.has(grid) && i === on); if (!calm && seen.has(grid) && i === on) play(v); else if (v.played.length) v.load(); });      // load() wraca do klatki z efektem
+    for (const d of decks) { const on = d.hovered >= 0 ? d.hovered : d.live, here = !calm && seen.has(d.el); d.tiles.forEach((li, i) => { const v = $("video", li); li.classList.toggle("on", here && d.hovered < 0 && i === on); if (here && i === on) play(v); else if (v.played.length) v.load(); }); }      // load() wraca do klatki z efektem
     for (const v of results) if (!calm && seen.has(demo) && v.classList.contains("on") && demo.dataset.step === "3") play(v); else v.pause();
   }
   function apply() { root.classList.toggle("calm", calm); motion.setAttribute("aria-pressed", String(calm)); motion.textContent = calm ? motion.dataset.on : STOP; earths.forEach(e => e.size()); scroll(); if (calm) show(3); videos(); wake(); }
@@ -29,7 +28,7 @@
   reduced.addEventListener("change", () => { calm = reduced.matches; apply(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { videos(); wake(); } });
   const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); videos(); }, { threshold: [0, .25] });
-  [...earths.map(e => e.el), ...loops, grid, demo].forEach(el => io.observe(el));
+  [...earths.map(e => e.el), ...loops, ...decks.map(d => d.el), demo].forEach(el => io.observe(el));
   if (sky) {
     addEventListener("pointermove", e => { if (e.pointerType !== "touch") sky.point(e.clientX, e.clientY); }, { passive: true });
     addEventListener("touchmove", e => sky.point(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
@@ -58,11 +57,21 @@
   }
 
   // ── kafelki stylów (talia kart): ożywa i wysuwa się jeden naraz, po kolei; najechany ma pierwszeństwo
-  tiles.forEach((li, i) => {
-    li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovered = i; videos(); } });
-    li.addEventListener("pointerleave", () => { if (hovered === i) { live = i; hovered = -1; videos(); } });
-    $("video", li).addEventListener("ended", e => { if (hovered === i) { e.target.currentTime = 0; play(e.target); } else { live = (i + 1) % tiles.length; videos(); } });
+  for (const d of decks) d.tiles.forEach((li, i) => {
+    li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { d.hovered = i; videos(); } });
+    li.addEventListener("pointerleave", () => { if (d.hovered === i) { d.live = i; d.hovered = -1; videos(); } });
+    $("video", li).addEventListener("ended", e => { if (d.hovered === i) { e.target.currentTime = 0; play(e.target); } else { d.live = (i + 1) % d.tiles.length; videos(); } });
   });
+
+  // ── agent: oczy patrzą tam, gdzie kursor
+  const bots = $$(".bot");
+  addEventListener("pointermove", e => {
+    if (calm || e.pointerType === "touch") return;
+    for (const b of bots) {
+      const q = b.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) continue;
+      b.style.setProperty("--ex", clamp((e.clientX - q.x - q.width / 2) / 260, -1, 1).toFixed(2)); b.style.setProperty("--ey", clamp((e.clientY - q.y - q.height / 2) / 260, -1, 1).toFixed(2));
+    }
+  }, { passive: true });
 
   // ── pokaz: zdanie wpisuje się samo, po chwili wychodzi gotowa rolka, potem kolejny styl
   const typed = $("[data-type]", demo), said = $("[data-say]", demo), steps = $$("[data-from]", demo), clips = $$("[data-set]", demo);
