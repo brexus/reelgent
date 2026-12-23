@@ -15,6 +15,7 @@
     raf = 0; const t = ms / 1000;
     if (sky) sky.draw(t, calm);
     for (const e of earths) if (seen.has(e.el) || calm) e.draw(calm ? 0 : t);
+    if (!calm) fly(t);
     if (!calm && !document.hidden) raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -47,6 +48,44 @@
   }
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(scroll); } }, { passive: true });
 
+  // ── mały agent na pierwszym ekranie: wychyla się zza horyzontu, potem zwiedza wolne niebo; dotknięty cieszy się i robi fikołka
+  const pal = $(".pal"), look = { x: 0, y: 0, at: -9 }, P = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, until: 0, last: 0, spin: 0, joy: 0, w: 0, n: 0, W: 0, out: false, hit: 0, side: 0, spots: [], horizon: 0 };
+  addEventListener("pointermove", e => { look.x = e.clientX; look.y = e.clientY; look.at = performance.now() / 1000; }, { passive: true });
+  function sky0() {                            // wolne miejsca: obok tekstu, a gdy ekran wąski, pas między tekstem a horyzontem
+    const W = P.W = $(".stage").clientWidth, H = $(".stage").offsetHeight, w = P.w = pal.offsetWidth, tall = w * 1.27, box = $(".copy"), top = box.offsetTop, el = [...box.children], y0 = top + el[0].offsetTop, last = el[el.length - 1], y1 = top + last.offsetTop + last.offsetHeight, wide = Math.max(...el.map(e => e.offsetWidth)), side = (W - wide) / 2;
+    const arc = x => H * .79 + (x + w / 2 - W / 2) ** 2 / W * .2;                                          // przybliżony łuk horyzontu
+    P.horizon = arc; P.spots = []; P.text = [(W - wide) / 2 - w, y0 - tall, (W + wide) / 2, y1];                    // tu nie wlatuje: tekst z marginesem na jego rozmiar
+    if (side > w * 2.2) for (const k of [.24, .5, .74]) for (const s of [0, 1]) { const x = s ? W - side + (side - w) * (.3 + k * .45) : (side - w) * (.7 - k * .45); P.spots.push([x, y0 + (y1 - y0) * k - tall / 2]); }
+    const gap = H * .79 - y1; if (gap > tall * 1.15) for (const k of [.1, .32, .68, .9]) P.spots.push([(W - w) * k, y1 + (gap - tall) * .5]);
+    if (!P.spots.length) P.spots.push([W * .08, H * .79 - tall * .64], [W * .92 - w, H * .79 - tall * .64]);   // bardzo ciasno: tylko wygląda zza horyzontu
+  }
+  const inText = (a, b) => { const [l, u, r, d] = P.text; return a > l && a < r && b > u && b < d; };
+  const clear = (x, y) => { if (inText(P.x, P.y)) return !inText(x, y); for (let i = 1; i <= 12; i++) { if (inText(P.x + (x - P.x) * i / 12, P.y + (y - P.y) * i / 12)) return false; } return true; };
+  function walls() {                           // krawędzie okna, pasek u góry i horyzont odbijają; ściana, która najechała na agenta, popycha go mocniej
+    const push = (v, over) => Math.min(620, Math.max(Math.abs(v) * .8, 130 + over * 7)), hit = side => { P.hit = 1; P.side = side; }, r = P.W - P.w - 6, low = P.horizon(P.x) - P.w * .5;
+    if (P.x < 6) { P.vx = push(P.vx, 6 - P.x); P.x = 6; hit(0); } else if (P.x > r) { P.vx = -push(P.vx, P.x - r); P.x = r; hit(0); }
+    if (P.y < 74) { P.vy = push(P.vy, 74 - P.y); P.y = 74; hit(1); } else if (P.y < low) P.out = true; else if (P.out) { P.vy = -push(P.vy, P.y - low); P.y = low; hit(1); }
+  }
+  function fly(t) {
+    if (!pal || !hero || hero.classList.contains("gone")) { P.last = 0; return; }
+    if (!P.w) { if (!pal.offsetWidth) return; sky0(); const x = P.W * (Math.random() < .5 ? .08 + Math.random() * .16 : .74 + Math.random() * .14); P.x = P.tx = x; P.y = P.horizon(x) + P.w * .6; P.ty = P.horizon(x) - P.w * .8; P.until = t + 4.2; pal.classList.add("here"); }
+    const dt = Math.min(.05, t - (P.last || t)); P.last = t;
+    if (t > P.until) {                         // następne miejsce: nie to samo, co jakiś czas znów za horyzont
+      const x = P.W * (.1 + Math.random() * .72), y = P.horizon(x) - P.w * .8, far = P.spots.filter(q => Math.hypot(q[0] - P.tx, q[1] - P.ty) > P.w && clear(...q));
+      if (++P.n % 5 === 4 && clear(x, y) || !far.length) { if (clear(x, y)) { P.tx = x; P.ty = y; } } else [P.tx, P.ty] = far[Math.floor(Math.random() * far.length)];
+      P.until = t + 6 + Math.random() * 4;
+    }
+    const dx = P.tx - P.x, dy = P.ty - P.y, near = Math.hypot(dx, dy), pull = Math.min(1, 90 / Math.max(near, 1)) * 1.1;   // daleko leci równo, blisko łagodnie siada
+    P.vx += (dx * pull - P.vx * 1.5) * dt; P.vy += (dy * pull - P.vy * 1.5) * dt; P.x += P.vx * dt; P.y += P.vy * dt; walls();
+    if (P.spin > 0) P.spin = Math.max(0, P.spin - dt / .9); const flip = P.spin ? 360 * (1 - P.spin) ** 2 * (3 - 2 * (1 - P.spin)) : 0;
+    P.hit = Math.max(0, P.hit - dt / .55); const q = P.hit ** 2 * Math.cos((1 - P.hit) * 9) * .24, sx = 1 + (P.side ? .6 : -1) * q, sy = 1 + (P.side ? -1 : .6) * q;   // zderzenie: spłaszcza się i sprężynuje
+    const px = P.x + Math.sin(t * .7) * 5, py = P.y + Math.sin(t * 1.15) * 6 - Math.sin(P.spin * Math.PI) * P.w * .5, tilt = clamp(P.vx * .16, -16, 16) + Math.sin(t * .9) * 4;
+    pal.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)}) rotate(${(tilt + flip).toFixed(1)}deg)`;
+    const live = t - look.at < 3, ex = live ? (look.x - px - P.w / 2) / 220 : near > 40 ? dx / 160 : Math.sin(t * .8), ey = live ? (look.y - py - P.w * .6) / 220 : near > 40 ? dy / 160 : -.3;
+    pal.style.setProperty("--ex", clamp(ex, -1, 1).toFixed(2)); pal.style.setProperty("--ey", clamp(ey, -1, 1).toFixed(2)); pal.classList.toggle("joy", t < P.joy);
+  }
+  if (pal) { pal.addEventListener("mousedown", e => e.preventDefault()); pal.addEventListener("pointerdown", () => { P.joy = performance.now() / 1000 + 1.6; if (!P.spin) P.spin = 1; }); addEventListener("resize", () => { if (!P.w) return; sky0(); P.tx = clamp(P.tx, 6, P.W - P.w - 6); P.ty = Math.min(P.ty, P.horizon(P.tx) - P.w * .8); P.until = Math.min(P.until, performance.now() / 1000 + .9); }, { passive: true }); }
+
   // ── trzy rolki na wąskim ekranie: przesuwane palcem albo myszą, dotknięta boczna wjeżdża na środek
   const stage = $(".stage"), reels = $(".reels"), dots = $$(".dots i"); let x = 0, goal = 0, drag = null, glide = 0;
   const place = v => { x = v; reels.style.setProperty("--x", x.toFixed(4)); const at = clamp(Math.round(x), -1, 1) + 1; dots.forEach((d, i) => d.classList.toggle("on", i === at)); };
@@ -54,7 +93,7 @@
   const slide = to => { goal = clamp(to, -1, 1); cancelAnimationFrame(glide); glide = requestAnimationFrame(step); };
   const fit = () => { const on = innerWidth < $(".mid", reels).offsetWidth * 2.9; if (on !== stage.classList.contains("swipe")) { stage.classList.toggle("swipe", on); if (!on) { cancelAnimationFrame(glide); goal = 0; place(0); } } };
   stage.addEventListener("pointerdown", e => {
-    if (e.button || !e.isPrimary || !stage.classList.contains("swipe") || !(calm || hero.classList.contains("gone")) || e.target.closest("a")) return;
+    if (e.button || !e.isPrimary || !stage.classList.contains("swipe") || !(calm || hero.classList.contains("gone")) || e.target.closest("a,.copy,.after")) return;
     cancelAnimationFrame(glide); drag = { id: e.pointerId, x0: e.clientX, from: x, last: e.clientX, t: e.timeStamp, v: 0, w: $(".mid", reels).offsetWidth, far: false };
   });
   addEventListener("pointermove", e => {
@@ -87,7 +126,7 @@
   });
 
   // ── agent: oczy patrzą tam, gdzie kursor
-  const bots = $$(".bot");
+  const bots = $$(".bot:not(.pal)");
   addEventListener("pointermove", e => {
     if (calm || e.pointerType === "touch") return;
     for (const b of bots) {
